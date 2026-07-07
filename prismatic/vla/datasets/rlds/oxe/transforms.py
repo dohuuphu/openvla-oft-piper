@@ -846,6 +846,22 @@ def aloha_dataset_transform(trajectory: Dict[str, Any]) -> Dict[str, Any]:
     return trajectory
 
 
+def piper_joint_dataset_transform(trajectory: Dict[str, Any]) -> Dict[str, Any]:
+    # Robot is joint-controlled (6 joints + gripper); state/action are already absolute joint values,
+    # so we don't slice/invert anything here -- just split "state" for the JOINT proprio encoding.
+    trajectory["observation"]["joint_state"] = trajectory["observation"]["state"][:, :6]
+    trajectory["observation"]["gripper_state"] = trajectory["observation"]["state"][:, -1:]
+    return trajectory
+
+def piper_eef_dataset_transform(trajectory):
+    # "state" is 7D: 6D EEF pose (xyz+rpy) + 1D gripper
+    trajectory["observation"]["EEF_state"] = trajectory["observation"]["state"][:, :6]      # 6D xyz+rpy
+    trajectory["observation"]["gripper_state"] = trajectory["observation"]["state"][:, -1:]  # 1D gripper
+    # action đã là delta-EEF + gripper tuyệt đối rồi thì để nguyên, không cần transform gì thêm
+    return trajectory
+
+
+
 # === Registry ===
 OXE_STANDARDIZATION_TRANSFORMS = {
     "bridge_oxe": bridge_oxe_dataset_transform,
@@ -930,4 +946,8 @@ OXE_STANDARDIZATION_TRANSFORMS = {
     "aloha1_fold_shirt_30_demos": aloha_dataset_transform,
     "aloha1_scoop_X_into_bowl_45_demos": aloha_dataset_transform,
     "aloha1_put_X_into_pot_300_demos": aloha_dataset_transform,
+    ### piper 
+    "grasp_and_place": piper_joint_dataset_transform,
+    "grasp_and_place_eef": piper_eef_dataset_transform,
+
 }

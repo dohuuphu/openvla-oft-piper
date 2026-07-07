@@ -50,6 +50,7 @@ class OpenVLAServer:
         A simple server for OpenVLA models; exposes `/act` to predict an action for a given observation + instruction.
         """
         self.cfg = cfg
+        print("aaaa ", cfg)
 
         # Load model
         self.vla = get_vla(cfg)
@@ -64,7 +65,7 @@ class OpenVLAServer:
         if cfg.use_l1_regression or cfg.use_diffusion:
             self.action_head = get_action_head(cfg, self.vla.llm_dim)
 
-        # Check that the model contains the action un-normalization key
+        # Check tha l contains the action un-normalization key
         assert cfg.unnorm_key in self.vla.norm_stats, f"Action un-norm key {cfg.unnorm_key} not found in VLA `norm_stats`!"
 
         # Get Hugging Face processor

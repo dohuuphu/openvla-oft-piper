@@ -1,0 +1,6 @@
+name: openvlaoft
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+prefix: /mnt/HDD4/phudh/robotic/conda_env/openvlaoft

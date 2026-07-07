@@ -342,7 +342,7 @@ def run_episode(
 
             # Get action from queue
             action = action_queue.popleft()
-
+            print(action)
             # Process action
             action = process_action(action, cfg.model_family)
 

@@ -1,0 +1,11 @@
+CUDA_VISIBLE_DEVICES=0 python vla-scripts/deploy.py \
+  --pretrained_checkpoint /mnt/HDD4/phudh/robotic/openvla-oft/result/train_grasp_and_place_EEF/openvla-7b+grasp_and_place_eef+b8+lr-0.0005+lora-r32+dropout-0.0--image_aug--parallel_dec--8_acts_chunk--continuous_acts--L1_regression--3rd_person_img--wrist_img--proprio_state_EEF \
+  --use_l1_regression True \
+  --use_diffusion False \
+  --use_film False \
+  --num_images_in_input 2 \
+  --use_proprio True \
+  --lora_rank 32 \
+  --center_crop True \
+  --unnorm_key grasp_and_place_eef \
+  --port 8778
